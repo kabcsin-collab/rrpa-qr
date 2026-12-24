@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>緊急連絡｜リペアリフォーム推進協会</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f4f6;color:#1a1a1a}
+header{background:#d8232a;color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:26px;letter-spacing:.1em}header p{margin:4px 0 0;font-size:13px;opacity:.9}
+main{padding:14px;max-width:520px;margin:auto}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.name{font-size:28px;font-weight:700}.sub{color:#555;font-size:14px;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid #eee;font-size:17px}
+.row:last-child{border-bottom:0}.row b{color:#666;font-weight:600;font-size:14px;min-width:6em}
+.blood{font-size:30px;font-weight:800;color:#d8232a}
+a.call{display:block;text-align:center;text-decoration:none;color:#fff;background:#2c3566;border-radius:10px;padding:16px;font-size:19px;font-weight:700;margin-top:10px}
+a.call.red{background:#d8232a}a.call small{display:block;font-size:13px;font-weight:500;opacity:.9}
+footer{text-align:center;font-size:12px;color:#777;padding:10px 0 24px}
+.err{color:#d8232a;text-align:center;padding:30px}
+</style></head><body>
+<header><h1>緊急連絡</h1><p>この方が倒れているなど、緊急の場合にご利用ください</p></header>
+<main id="m"></main>
+<footer>一般社団法人リペアリフォーム推進協会<br>RRS（リペアリフォームスペシャリスト）認定者カード</footer>
+<script>
+function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';
+  var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(u));}
+function h(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tel(t){return 'tel:'+String(t).replace(/[^0-9+]/g,'')}
+var m=document.getElementById('m');
+try{var d=dec(location.hash.slice(1)),o='';
+  o+='<div class="card"><div class="name">'+h(d.n)+'</div>'+(d.g?'<div class="sub">'+h(d.g)+'</div>':'')+'</div>';
+  if(d.ec||d.et)o+='<a class="call red" href="'+(d.et?tel(d.et):'#')+'">緊急連絡先に電話<small>'+h([d.ec,d.et].filter(Boolean).join('　'))+'</small></a>';
+  if(d.t)o+='<a class="call" href="'+tel(d.t)+'">本人に電話<small>'+h(d.t)+'</small></a>';
+  var r='';
+  if(d.bt)r+='<div class="row"><b>血液型</b><span class="blood">'+h(d.bt)+'</span></div>';
+  if(d.b)r+='<div class="row"><b>生年月日</b><span>'+h(d.b)+'</span></div>';
+  if(d.al)r+='<div class="row"><b>持病・アレルギー</b><span>'+h(d.al)+'</span></div>';
+  if(d.hp)r+='<div class="row"><b>かかりつけ病院</b><span>'+h(d.hp)+'</span></div>';
+  if(d.m)r+='<div class="row"><b>メモ</b><span>'+h(d.m)+'</span></div>';
+  if(r)o+='<div class="card" style="margin-top:12px">'+r+'</div>';
+  m.innerHTML=o;
+}catch(e){m.innerHTML='<p class="err">情報を読み取れませんでした。<br>カードのQRをもう一度読み取ってください。</p>'}
+</script></body></html>
